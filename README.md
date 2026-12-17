@@ -1,135 +1,43 @@
+# Adaptive parameterized impurity-based feature selection in classification
 
-# A Novel Feature Selection Technique for More Accurate Preprocessing of Prediction
+PeerJ revision source snapshot (manuscript V0.3.9). Abed Abdullah Al-Sulami, Reda Khalifa, Wajdi Alghamdi.
 
-## Description
-This repository contains the implementation code for the study titled
-"A Novel Feature Selection Technique for More Accurate Preprocessing of Prediction."
+## Scope and evidence
+This replaces the earlier 12-dataset code on main with the four-method, ten-dataset sources recovered and audited for the current revision. It includes 40 standalone experiment scripts, 10 later Top-K scripts and the secondary analysis scripts (the manuscript-specific claim audit stays in the private manuscript package). Neither recovered source family's exact historical execution has been authenticated. This repository is a source snapshot, not a claim of full numerical rerun reproducibility. No new research results were produced by this repository update.
 
-The project proposes a preprocessing framework that combines missing value handling,
-numerical-to-categorical conversion, and a novel feature selection technique based on
-a parametric impurity function. The framework is evaluated using the Naïve Bayes
-classifier across multiple benchmark datasets.
+- M1: all eligible features (naive); M2: ordinary Shannon entropy gain; M3: ordinary Gini gain; M6: tuned gain-based PF. M4 is not evaluated.
+- PF score: (IG^alpha + GG^beta)^gamma; positive gamma preserves rank, so the recovered implementation evaluates 64 alpha/beta pairs with gamma fixed at 0.01. The nominal 512 triples are not 512 distinct rankings.
+- Classifier: MultinomialNB, primary selector budget K=10; declared 100 repeats, 10 outer and 10 inner stratified folds. Five quantile bins, training-fitted preprocessing. Dataset-specific settings are in each script.
+- The standalone and Top-K families differ in preprocessing; keep them distinct. The primary archive uses all-feature and K10 results; alternative Top-K budgets are exploratory. Some budgets are infeasible and skipped.
+- The separate developmental PFSelector/CategoricalNB engine is NOT the source of these reported results.
 
-The code reproduces the experimental pipeline used in the paper, including preprocessing,
-feature selection, model training, evaluation metrics, and statistical analysis.
+## Layout
+- experiments/standalone/{naive,entropy,gini,proposed}/: ten independent scripts per method.
+- experiments/topk/: ten scripts for the three selectors and the declared budgets.
+- analysis/: retrospective result consolidation, statistics, parameter/stability/budget/imbalance/runtime audits, and table/figure rendering. These require the appropriate authorized experimental archives or derived CSVs, not included here.
+- data/README.md: data access policy.
+- verification/: source integrity and synthetic ranking checks.
 
----
+## Setup and usage
+Python 3.12 recommended. The requirements are pins for the local verification environment, not an authenticated historical environment. The archived signatures matched candidate scikit-learn string 1.9.0; local replay used 1.8.0.
 
-## Dataset Information
-The experiments were conducted on 12 publicly available datasets obtained from the
-UCI Machine Learning Repository and other open sources.
-
-Datasets used in this study:
-
-1. Heart Disease Dataset
-2. Bank Personal Loan Modelling
-3. Breast Cancer Wisconsin
-4. Lung Cancer
-5. Online Shoppers Intention
-6. Bank Marketing (Bank-Full)
-7. WA_Fn-UseC_Telco-Customer-Churn
-8. UCI Credit Card Default
-9. Risk Factors Cervical Cancer
-10. Spambase
-11. DIA_trainingset_RDKit_desc.
-12. TUANDROMD
-
-Users should download these datasets from their original sources and place them in
-the `data/` directory before running the code.
-
----
-
-## Code Information
-The repository includes code for:
-
-- Data preprocessing
-- Missing value imputation
-- Numerical feature discretization
-- Feature ranking using:
-  - Entropy
-  - Gini impurity
-  - Proposed parametric impurity function
-- Naïve Bayes classification
-- Performance evaluation using:
-  - Accuracy
-  - Sensitivity
-  - Specificity
-  - F1-score
-  - AUC
-
----
-
-## Usage Instructions
-
-### 1. Clone the repository
-```
-git clone https://github.com/yourusername/FeatureSelection-Preprocessing
+~~~sh
+git clone https://github.com/AbedAlsulami/FeatureSelection-Preprocessing.git
 cd FeatureSelection-Preprocessing
-```
-
-### 2. Install required libraries
-```
+python -m venv .venv
+source .venv/bin/activate
 pip install -r requirements.txt
-```
+python verification/verify_sources.py
+~~~
 
-### 3. Add datasets
-Place the datasets inside the `data/` folder.
+To run a research experiment, place an authorized CSV in data/ with the declared file name; inspect DATASET_CONFIG, target, positive label, excluded features, grouping and settings in the script. From the repository root, for example:
+~~~sh
+python experiments/standalone/proposed/bank_loan.py
+~~~
+This runs the declared full experiment and may be expensive. Review provenance and approve the experiment first. For the later Top-K family, inspect METHODS and K_VALUES; e.g. python experiments/topk/bank_loan.py. Outputs are local and should not be publicly committed without permissions.
 
-### 4. Run the experiment
-```
-python main_experiment.py
-```
+## Revision analyses
+The analysis scripts are preserved from the working LaTeX project. They are not standalone without their inputs; see analysis/README.md. Historical source lineage, exact membership, dependency environment, data permission, duplicate sensitivity and external comparator/classifier scope remain open. No original data, raw workbooks, review comments or manuscript are published here.
 
-Results will be generated in the `results/` directory.
-
----
-
-## Requirements
-Python 3.8 or higher
-
-Required libraries:
-
-- numpy
-- pandas
-- scikit-learn
-- scipy
-- matplotlib
-- seaborn
-
-Install all dependencies using:
-```
-pip install -r requirements.txt
-```
-
----
-
-## Methodology
-The experimental pipeline consists of the following steps:
-
-1. Dataset loading
-2. Missing value handling
-3. Numerical feature discretization
-4. Feature ranking using Entropy, Gini, and the proposed impurity function
-5. Selection of top-ranked features
-6. Training the Naïve Bayes classifier
-7. Performance evaluation using Accuracy, Sensitivity, Specificity, F1-score, and AUC
-8. Validation using cross-validation and Monte Carlo simulation
-
----
-
-## Citation
-If you use this code or methodology, please cite:
-
-Alsulami, A., Khalifa, R., and Alghamdi, W.
-"A Novel Feature Selection Technique for More Accurate Preprocessing of Prediction."
-
----
-
-## License
-This project is provided for academic and research purposes.
-
----
-
-## Contribution Guidelines
-Contributions and improvements are welcome.
-Please open an issue or submit a pull request.
+## Citation and usage
+Please cite the corresponding PeerJ manuscript when available, and the companion Mathematics article (2026), DOI: 10.3390/math14234528, for the original impurity-function context. This code is provided for academic and research purposes, as stated in the prior repository README. A formal redistribution license has not yet been confirmed by the authors; no new license is granted by this snapshot.

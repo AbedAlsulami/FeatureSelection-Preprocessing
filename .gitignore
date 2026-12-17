@@ -1,0 +1,13 @@
+__pycache__/
+*.py[cod]
+.venv/
+.env
+/data/*
+!/data/README.md
+/results_*/
+/topk_results/
+/analysis/data/
+/upload/
+*.xlsx
+*.sqlite*
+*.csv.gz
